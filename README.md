@@ -26,7 +26,7 @@ G-counter:
 
 Kafka-style Replicated Log:
 ```
-./maelstrom test -w kafka --bin build/replicated-log --node-count 1 --concurrency 2n --time-limit 20 --rate 1000
+./maelstrom test -w kafka --bin build/kafka --node-count 1 --concurrency 2n --time-limit 20 --rate 1000
 ```
 
 ### Notes
