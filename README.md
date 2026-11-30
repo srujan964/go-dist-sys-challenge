@@ -16,19 +16,18 @@ Run the challenges as follows:
 
 Echo, ID Generation, Broadcast:
 ```
-   ./maelstrom test -w echo --bin build/charybdis --node-count 1 --time-limit 10
+./maelstrom test -w echo --bin build/charybdis --node-count 1 --time-limit 10
 ```
 
 G-counter:
 ```
-  ./maelstrom test -w g-counter --bin build/counter --node-count 3 --rate 100 --time-limit 20 --nemesis partition
+./maelstrom test -w g-counter --bin build/counter --node-count 3 --rate 100 --time-limit 20 --nemesis partition
 ```
 
 Kafka-style Replicated Log:
 ```
-   ./maelstrom test -w kafka --bin build/replicated-log --node-count 1 --concurrency 2n --time-limit 20 --rate 1000
+./maelstrom test -w kafka --bin build/replicated-log --node-count 1 --concurrency 2n --time-limit 20 --rate 1000
 ```
-
 
 ### Notes
 
