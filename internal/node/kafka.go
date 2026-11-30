@@ -111,19 +111,19 @@ func (l *Kafka) FromOffset(key string, offset int64) []OffsetPair {
 	return info.values[pos:]
 }
 
-func (l *Kafka) Commit(key string, offset int64) bool {
+func (l *Kafka) Commit(key string, commitOffset int64) bool {
 	info, exists := l.log[key]
-	if !exists || info.latestOffset < offset {
+	if !exists || info.latestOffset < commitOffset {
 		return false
 	}
 
 	if !slices.ContainsFunc(info.values, func(pair OffsetPair) bool {
-		return pair[0] == offset
+		return pair[0] == commitOffset
 	}) {
 		return false
 	}
 
-	info.latestOffset = offset
+	info.latestCommit = commitOffset
 	return true
 }
 
@@ -144,7 +144,9 @@ func extractBody[T any](msg maelstrom.Message, body *T) error {
 
 func (n *Node) HandleSend(msg maelstrom.Message) error {
 	var body Send
-	extractBody(msg, &body)
+	if err := extractBody(msg, &body); err != nil {
+		return err
+	}
 	offset := n.log.Append(body.Key, int64(body.Message))
 
 	return n.maelstromNode.Reply(msg, SendOk{
@@ -155,7 +157,9 @@ func (n *Node) HandleSend(msg maelstrom.Message) error {
 
 func (n *Node) Poll(msg maelstrom.Message) error {
 	var body Poll
-	extractBody(msg, &body)
+	if err := extractBody(msg, &body); err != nil {
+		return err
+	}
 
 	messages := make(map[string][]OffsetPair)
 	for key, offset := range body.Offsets {
@@ -174,7 +178,9 @@ func (n *Node) Poll(msg maelstrom.Message) error {
 
 func (n *Node) CommitOffsets(msg maelstrom.Message) error {
 	var body CommitOffset
-	extractBody(msg, &body)
+	if err := extractBody(msg, &body); err != nil {
+		return err
+	}
 
 	for key, offset := range body.Offsets {
 		n.log.Commit(key, offset)
@@ -187,7 +193,9 @@ func (n *Node) CommitOffsets(msg maelstrom.Message) error {
 
 func (n *Node) ListCommittedOffsets(msg maelstrom.Message) error {
 	var body ListCommittedOffsets
-	extractBody(msg, &body)
+	if err := extractBody(msg, &body); err != nil {
+		return err
+	}
 
 	commits := make(map[string]int64)
 	for _, key := range body.Keys {
