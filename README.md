@@ -3,7 +3,7 @@ Solving Fly.io's distributed systems challenges
 
 The first three challenges are run under the `charybdis` cmd which wraps a Maelstrom node with handlers for Echo, ID Generation, and Broadcasting, along with a Gossip helper.
 
-Challenge four (Grow-only counter) is built as its own command `counter`.
+Challenge four and five are built as their own commands: `counter` and `kafka` respectively.
 
 ## Usage
 
@@ -12,15 +12,23 @@ Build the project as you usually would a Go project.
 go build -o build ./cmd/...
 ```
 
-Run the first three challenges with:
+Run the challenges as follows:
+
+Echo, ID Generation, Broadcast:
 ```
    ./maelstrom test -w echo --bin build/charybdis --node-count 1 --time-limit 10
 ```
 
-Run challenge four with:
+G-counter:
 ```
   ./maelstrom test -w g-counter --bin build/counter --node-count 3 --rate 100 --time-limit 20 --nemesis partition
 ```
+
+Kafka-style Replicated Log:
+```
+   ./maelstrom test -w kafka --bin build/replicated-log --node-count 1 --concurrency 2n --time-limit 20 --rate 1000
+```
+
 
 ### Notes
 
