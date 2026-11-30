@@ -11,6 +11,10 @@ import (
 	maelstrom "github.com/jepsen-io/maelstrom/demo/go"
 )
 
+const (
+	startingOffset = 99
+)
+
 type Node struct {
 	id            string
 	messages      *Set
@@ -18,6 +22,7 @@ type Node struct {
 	maelstromNode *maelstrom.Node
 	kv            *maelstrom.KV
 	seq           uint64
+	log           *Kafka
 
 	mu     sync.RWMutex
 	latest int
@@ -31,6 +36,7 @@ func CreateNode(n *maelstrom.Node, kv *maelstrom.KV) *Node {
 		kv:            kv,
 		messages:      NewSet(),
 		latest:        0,
+		log:           NewKafka(startingOffset),
 		done:          make(chan bool),
 	}
 }
